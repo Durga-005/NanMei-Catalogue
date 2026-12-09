@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Discover NanMei's thoughtfully prepared traditional-inspired foods, millet snacks and drink mixes. Browse the catalogue and order on WhatsApp.">
+  <meta name="theme-color" content="#f8f5ed">
+  <title>NanMei | The Goodness Your Body Deserves</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link
+  href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap"
+  rel="stylesheet">  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
+  
+</head>
+<body>
+  <div class="announcement-bar">Good food. Thoughtful choices. Made with care.</div>
+
+  <nav class="navbar navbar-expand-lg navbar-light sticky-top site-nav">
+    <div class="container">
+      <a class="navbar-brand brand-lockup" href="#home" aria-label="NanMei home">
+    <img src="{{ url_for('static', filename='images/nanmei_logo.png') }}"
+         alt="NanMei Logo"
+         class="brand-logo">
+    <span class="brand-tagline">The Goodness Your Body Deserves</span>
+</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
+          <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#products">Our products</a></li>
+          <li class="nav-item"><a class="nav-link" href="#story">Our story</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+          <li class="nav-item">
+            <button class="cart-nav-btn" data-bs-toggle="offcanvas" data-bs-target="#cartPanel" aria-label="Open shopping cart">
+              <span>Bag</span><span class="cart-count" id="cartCount">0</span>
+            </button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero-section" id="home">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-6 hero-copy">
+            <p class="eyebrow"><span></span> A little goodness in every choice</p>
+            <h1>A Taste of Tradition,<br><em>A Touch of Goodness</em></h1>
+            <p class="hero-description">Thoughtfully crafted food for a happier & healthier lyfestyle.</p>
+            <div class="d-flex flex-wrap gap-3">
+              <a class="btn btn-primary-custom" href="#products">Explore products <span>↗</span></a>
+              <a class="btn btn-link-custom" href="#story">Get to know us</a>
+            </div>
+            <div class="hero-note"><span class="note-line"></span> NOURISH NATURALLY . LIVE HAPPILY.</div>
+          </div>
+          <div class="col-lg-6">
+  <div class="hero-art">
+    <div class="hero-image-wrap">
+      <video class="hero-image" autoplay muted playsinline>
+        <source src="static\images\LOGO_GIF.gif.mp4" type="video/mp4">
+        Your browser does not support video.
+      </video>
+    </div>
+  </div>
+</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="trust-strip">
+      <div class="container">
+        <div class="row g-3 text-center">
+          <div class="col-6 col-md-3"><span class="trust-icon">🧆</span><span>Thoughtful recipes</span></div>
+          <div class="col-6 col-md-3"><span class="trust-icon">🌾</span><span>Traditional inspiration</span></div>
+          <div class="col-6 col-md-3"><span class="trust-icon">♡</span><span>Made with care</span></div>
+          <div class="col-6 col-md-3"><span class="trust-icon">↗</span><span>Easy WhatsApp ordering</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="products-section section-space" id="products">
+      <div class="container">
+        <div class="section-heading text-center">
+          <h2>Discover The <em> Goodness.</em></h2>
+          <p>FIND YOUR EVERDAY FAVOURITE.</p>
+        </div>
+
+        <div class="catalogue-tools">
+          <div class="search-wrap">
+            <span>⌕</span>
+            <input id="productSearch" type="search" placeholder="Search products..." aria-label="Search products">
+          </div>
+          <div class="filter-list" id="categoryFilters">
+            <button class="filter-chip active" data-category="All">All products</button>
+            <button class="filter-chip" data-category="Drink Mixes">Drink mixes</button>
+            <button class="filter-chip" data-category="Snacks">Snacks</button>
+            <button class="filter-chip" data-category="Traditional Mixes">Traditional mixes</button>
+            <button class="filter-chip" data-category="Traditional Sweets">Sweets</button>
+          </div>
+        </div>
+
+        <div class="row g-4" id="productGrid">
+          {% for product in products %}
+          <div class="col-sm-6 col-lg-4 product-column"
+               data-name="{{ product.name }} {{ product.subtitle }}"
+               data-category="{{ product.category }}">
+            <article class="product-card h-100">
+              <button class="product-image-button" type="button" data-product-id="{{ product.id }}" aria-label="View {{ product.name }} details">
+                <div class="product-image-box">
+                  <img src="{{ product.image }}" alt="{{ product.name }}" loading="lazy" onerror="this.style.display='none'; this.parentElement.classList.add('image-fallback');">
+                  {% if product.tag %}<span class="product-tag">{{ product.tag }}</span>{% endif %}
+                  <span class="quick-view">Quick view ↗</span>
+                </div>
+              </button>
+              <div class="product-info">
+                <div class="product-meta"><span>{{ product.category }}</span><span>{{ product.weight }}</span></div>
+                <h3>{{ product.name }}</h3>
+                <p class="product-subtitle">{{ product.subtitle }}</p>
+                <div class="product-bottom">
+                  <strong class="product-price">{% if product.price %}₹{{ product.price }}{% else %}Price on request{% endif %}</strong>
+                  <button class="add-btn" data-add-id="{{ product.id }}" type="button" aria-label="Add {{ product.name }} to bag">+</button>
+                </div>
+              </div>
+            </article>
+          </div>
+          {% endfor %}
+          <div class="col-12 d-none" id="noProducts"><p class="empty-state">No products match your search. Try another name or category.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="story-section section-space" id="story">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-6">
+            <div class="story-photo">
+              <img src="static\images\All_Image.jpeg" alt="Nanmei's products." loading="lazy">
+              <div class="story-photo-label">Snack with a<br><em>thoughtful touch.</em></div>
+            </div>
+          </div>
+          <div class="col-lg-6 story-copy">
+  <p class="eyebrow"><span></span> A little about us</p>
+
+  <h2>The Story Behind <em>Nanmei.</em></h2>
+
+  <p>
+    Every name carries a meaning, and every meaningful name has a story.
+    NanMei begins with two beautiful Tamil words that reflect our purpose.
+    <strong>Nan (நல்)</strong> represents goodness — our belief in bringing
+    delicious, thoughtfully prepared food into everyday life with care and respect for tradition.
+  </p>
+
+  <p>
+    <strong>Mei (மெய்)</strong> represents the body and truth. It reminds us
+    that food is more than something we eat; it is part of our well-being.
+    It also reflects our commitment to honesty, authenticity and staying true
+    to our values.
+  </p>
+
+  <p>
+    Our purpose is simple: to make food that brings joy, celebrates tradition
+    and adds a little goodness to everyday life.
+  </p>
+
+  <a href="#contact" class="text-link">Say hello to NanMei 👋</a>
+</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="order-banner">
+      <div class="container">
+        <div class="order-banner-inner"> 
+          <div><p class="eyebrow"></p><h2>Your Goodness is Just a<br><em>Click Away !</em></h2></div>
+          <button class="btn btn-light-custom" data-bs-toggle="offcanvas" data-bs-target="#cartPanel">View your bag <span>↗</span></button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contact">
+    <div class="container">
+      <div class="row gy-4">
+        <div class="col-lg-5">
+               <a class="navbar-brand brand-lockup" href="#home" aria-label="NanMei home">
+    <img src="{{ url_for('static', filename='images/nanmei_logo.png') }}"
+         alt="NanMei Logo"
+         class="brand-logo">
+    <span class="brand-tagline">The Goodness Your Body Deserves</span>
+</a>
+
+          <p class="footer-intro">Thoughtfully crafted food for a happier & healthier lyfestyle.</p>
+        </div>
+        <div class="col-6 col-lg-2"><h4>Explore</h4><a href="#products">Our products</a><a href="#story">Our story</a></div>
+        <div class="col-6 col-lg-2"><h4>Connect</h4><a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a><a href="#contact">Contact us</a></div>
+        <div class="col-lg-3"><h4>Let's talk</h4><p>Have a question or a custom order in mind?</p><a class="footer-whatsapp" href="https://wa.me/{{ whatsapp_number }}" target="_blank" rel="noopener">Chat on WhatsApp ↗</a></div>
+      </div>
+      <div class="footer-bottom"><span>© <span id="year"></span> NanMei. All rights reserved.</span><span>Made with care.</span></div>
+    </div>
+  </footer>
+
+  <!-- Product detail modal -->
+  <div class="modal fade" id="productModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content product-modal-content">
+        <button type="button" class="btn-close modal-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        <div class="row g-0" id="productModalContent"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cart drawer -->
+  <div class="offcanvas offcanvas-end cart-panel" tabindex="-1" id="cartPanel" aria-labelledby="cartTitle">
+    <div class="offcanvas-header">
+      <div><p class="eyebrow mb-1">Your selection</p><h2 class="offcanvas-title" id="cartTitle">Your bag <span id="cartItemCount">(0)</span></h2></div>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column">
+      <div id="cartItems" class="cart-items"><div class="cart-empty"><span>♡</span><h3>Your bag is waiting.</h3><p>Explore the collection and add something you love.</p><button class="btn btn-primary-custom" data-bs-dismiss="offcanvas">Explore products</button></div></div>
+      <div class="cart-summary mt-auto">
+        <div class="d-flex justify-content-between align-items-center"><span>Estimated total</span><strong id="cartTotal">₹0</strong></div>
+        <p>Shipping charges will be shared during order confirmation.</p>
+        <button id="checkoutBtn" class="btn btn-primary-custom w-100" disabled>Continue on WhatsApp ↗</button>
+        <small>You'll review and confirm your order with NanMei on WhatsApp.</small>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  window.NANMEI_PRODUCTS = [];
+  window.NANMEI_WHATSAPP = "918148085422";
+</script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
