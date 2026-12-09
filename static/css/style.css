@@ -1072,3 +1072,26 @@ h1 em, h2 em { color: var(--orange); font-weight: 500; }
     line-height: 1.5;
   }
 }
+/* INCREASE NAVBAR LOGO SIZE */
+.site-nav .brand-logo {
+    width: 350px !important;
+    height: 85px !important;
+    max-width: none;
+    object-fit: contain;
+}
+
+/* MOBILE LOGO */
+@media (max-width: 767px) {
+    .site-nav .brand-logo {
+        width: 190px !important;
+        height: 58px !important;
+    }
+}
+
+/* VERY SMALL MOBILE */
+@media (max-width: 374px) {
+    .site-nav .brand-logo {
+        width: 165px !important;
+        height: 50px !important;
+    }
+}
