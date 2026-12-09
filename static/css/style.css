@@ -1107,3 +1107,55 @@ h1 em, h2 em { color: var(--orange); font-weight: 500; }
         height: 155px !important;
     }
 }
+/* Increase only the navbar logo size on mobile */
+@media (max-width: 767px) {
+    .site-nav .brand-logo {
+        width: 190px !important;
+        height: 55px !important;
+        max-width: 100% !important;
+        object-fit: contain;
+    }
+}
+
+@media (max-width: 374px) {
+    .site-nav .brand-logo {
+        width: 165px !important;
+        height: 48px !important;
+    }
+}
+/* MOBILE HOME PAGE FIX */
+@media (max-width: 767px) {
+
+    html,
+    body {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: hidden;
+    }
+
+    .container,
+    .container-fluid {
+        max-width: 100%;
+    }
+
+    .hero-section {
+        width: 100%;
+        min-height: auto;
+        overflow: hidden;
+    }
+
+    .hero-section .row {
+        width: 100%;
+        margin-left: 0;
+        margin-right: 0;
+    }
+
+    .hero-section .row > div {
+        min-width: 0;
+    }
+
+    img,
+    video {
+        max-width: 100%;
+    }
+}
