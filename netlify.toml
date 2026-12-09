@@ -1,0 +1,9 @@
+
+[build]
+  publish = "netlify"
+
+[[redirects]]
+  from = "/*"
+  to = "https://nanmei-catalogue.onrender.com/:splat"
+  status = 200
+  force = true
