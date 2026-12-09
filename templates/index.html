@@ -59,16 +59,23 @@
             </div>
             <div class="hero-note"><span class="note-line"></span> NOURISH NATURALLY . LIVE HAPPILY.</div>
           </div>
-          <div class="col-lg-6">
-  <div class="hero-art">
-    <div class="hero-image-wrap">
-      <video class="hero-image" autoplay muted playsinline>
-        <source src="static\images\LOGO_GIF.gif.mp4" type="video/mp4">
-        Your browser does not support video.
-      </video>
+          
+<div class="col-lg-6 hero-logo-column">
+    <div class="hero-art">
+        <div class="hero-image-wrap">
+            <video class="hero-image"
+                   autoplay
+                   muted
+                   loop
+                   playsinline>
+                <source src="{{ url_for('static', filename='images/LOGO_GIF.gif.mp4') }}"
+                        type="video/mp4">
+                Your browser does not support video.
+            </video>
+        </div>
     </div>
-  </div>
 </div>
+
         </div>
       </div>
     </section>

@@ -551,45 +551,524 @@ h1 em, h2 em { color: var(--orange); font-weight: 500; }
 }
 
 
-/* =================================
-   MOBILE VIEW
-================================= */
 
-@media (max-width: 767px) {
-    #productModal .modal-dialog {
-        margin: 12px;
+/* =====================================
+   NANMEI - MOBILE RESPONSIVE FIX
+===================================== */
+
+@media (max-width: 575px) {
+
+    /* Prevent horizontal overflow */
+    html, body {
+        width: 100%;
+        overflow-x: hidden;
     }
 
-    #productModal .modal-content {
-        border-radius: 16px;
+    /* Header logo */
+    .brand-lockup {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 8px;
+        max-width: 75%;
     }
 
-    #productModal .modal-body {
-        padding: 12px 18px 25px;
-    }
-
-    .modal-product-image {
-        height: 250px;
+    .brand-logo {
+        width: 155px;
+        max-width: 100%;
+        height: 48px;
         object-fit: contain;
     }
 
-    .modal-product-copy {
-        padding: 8px 2px;
+    .brand-tagline {
+        font-size: 9px;
+        line-height: 1.3;
+        margin-top: 3px;
     }
 
-    .modal-product-copy h2 {
+    /* Hero section */
+    .hero-section {
+        padding: 38px 0 45px;
+        overflow: hidden;
+    }
+
+    .hero-section .row {
+        display: flex;
+        flex-wrap: wrap !important;
+        align-items: center !important;
+        --bs-gutter-x: 20px;
+    }
+
+    /* Hero text full width */
+    .hero-copy {
+        flex: 0 0 100%;
+        width: 100%;
+        max-width: 100%;
+        text-align: left;
+    }
+
+    .hero-copy h1 {
+        font-size: clamp(27px, 7vw, 36px);
+        line-height: 1.2;
+    }
+
+    .hero-description {
+        font-size: 13px;
+        line-height: 1.8;
+        max-width: 100%;
+    }
+
+    .hero-copy .eyebrow {
+        font-size: 9px;
+        margin-bottom: 15px;
+    }
+
+    .hero-note {
+        font-size: 9px;
+        margin-top: 22px;
+    }
+
+    /* Video / image column */
+    .hero-logo-column {
+        flex: 0 0 100%;
+        width: 100%;
+        max-width: 100%;
+        justify-content: center;
+        margin-top: 30px;
+    }
+
+    .hero-art {
+        width: 100%;
+        max-width: 340px;
+        margin: 0 auto;
+        padding: 0;
+    }
+
+    /* Keep original curved shape */
+    .hero-image-wrap {
+        width: 100%;
+        height: 280px;
+        overflow: hidden;
+        border-radius: 48% 48% 3px 3px;
+        background: #e6dfce;
+    }
+
+    /* Fit video inside the shape */
+    .hero-image,
+    .hero-image-wrap video {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        object-position: center;
+        border-radius: inherit;
+    }
+
+    /* Floating label */
+    .floating-note {
+        left: 0;
+        bottom: 20px;
+        padding: 10px 13px;
+    }
+
+    .hero-stamp {
+        right: 5px;
+        top: 15px;
+    }
+}
+
+/* Extra small mobile */
+@media (max-width: 374px) {
+
+    .brand-logo {
+        width: 135px;
+    }
+
+    .hero-copy h1 {
         font-size: 25px;
     }
 
-    .modal-product-copy p {
-        font-size: 13px;
+    .hero-image-wrap {
+        height: 240px;
+    }
+}
+
+/* =====================================
+   NANMEI MOBILE NAVBAR FIX
+===================================== */
+
+@media (max-width: 991px) {
+
+    .site-nav .container {
+        display: flex;
+        flex-wrap: nowrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
     }
 
-    .modal-price {
-        font-size: 23px;
+    .site-nav .brand-lockup {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        flex: 0 1 auto;
+        min-width: 0;
+        margin-right: 0;
     }
 
-    .modal-product-copy .btn-primary-custom {
+    .site-nav .brand-logo {
+        width: 145px;
+        max-width: 100%;
+        height: 43px;
+        object-fit: contain;
+    }
+
+    .site-nav .brand-tagline {
+        font-size: 8px;
+        line-height: 1.3;
+        margin-top: 2px;
+        white-space: nowrap;
+    }
+
+    .site-nav .navbar-toggler {
+        flex: 0 0 44px;
+        width: 44px;
+        height: 40px;
+        padding: 7px;
+        margin-left: auto;
+        border: 1px solid #c96f3d;
+        border-radius: 7px;
+        box-shadow: none;
+    }
+
+    .site-nav .navbar-toggler-icon {
+        width: 22px;
+        height: 22px;
+    }
+
+    .site-nav .navbar-collapse {
+        flex-basis: 100%;
         width: 100%;
     }
+
+    .site-nav .navbar-nav {
+        padding: 12px 0;
+        gap: 5px;
+    }
+
+    .site-nav .nav-link {
+        padding: 10px 5px;
+    }
+
+    .site-nav .cart-nav-btn {
+        margin-top: 5px;
+    }
+}
+
+/* =====================================
+   NANMEI MOBILE HERO FIX
+===================================== */
+
+@media (max-width: 575px) {
+
+    .hero-section {
+        padding: 35px 0 40px;
+        overflow: hidden;
+    }
+
+    .hero-section .row {
+        display: flex;
+        flex-wrap: nowrap !important;
+        align-items: center !important;
+        --bs-gutter-x: 12px;
+    }
+
+    /* Text column */
+    .hero-section .row > .hero-copy {
+        flex: 0 0 58%;
+        width: 58%;
+        max-width: 58%;
+        min-width: 0;
+    }
+
+    .hero-copy h1 {
+        font-size: clamp(20px, 5.5vw, 27px);
+        line-height: 1.2;
+        letter-spacing: -0.04em;
+    }
+
+    .hero-copy .eyebrow {
+        font-size: 8px;
+        letter-spacing: .04em;
+        margin-bottom: 13px;
+    }
+
+    .hero-description {
+        font-size: 10px;
+        line-height: 1.7;
+        margin-bottom: 15px;
+    }
+
+    .hero-copy .btn-primary-custom {
+        padding: 9px 10px;
+        font-size: 9px;
+    }
+
+    .hero-copy .btn-link-custom {
+        font-size: 9px;
+        padding: 8px 0;
+    }
+
+    .hero-note {
+        font-size: 7px;
+        margin-top: 20px;
+    }
+
+    /* Video column */
+    .hero-section .row > .hero-logo-column {
+        flex: 0 0 42%;
+        width: 42%;
+        max-width: 42%;
+        min-width: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .hero-art {
+        width: 100%;
+        max-width: 100%;
+        margin: 0;
+        padding: 0;
+    }
+
+    /* Preserve curved shape */
+    .hero-image-wrap {
+        width: 100%;
+        height: 210px;
+        border-radius: 48% 48% 3px 3px;
+        overflow: hidden;
+        background: #e6dfce;
+    }
+
+    .hero-image-wrap video {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        object-position: center;
+        border-radius: inherit;
+    }
+
+    .floating-note,
+    .hero-stamp {
+        display: none;
+    }
+}
+
+
+
+/* VIDEO - FILL THE CURVED SHAPE */
+
+@media screen and (max-width: 374px) {
+
+    .hero-image-wrap {
+        overflow: hidden;
+        border-radius: 48% 48% 3px 3px;
+        background: #e6dfce;
+        position: relative;
+    }
+
+    .hero-image-wrap video {
+        width: 100%;
+        height: 100%;
+        display: block;
+        object-fit: cover;
+        object-position: center;
+        border-radius: inherit;
+        margin: 0;
+        padding: 0;
+    }
+}
+/* NANMEI STORY - MOBILE TEXT INDENT */
+@media (max-width: 767px) {
+
+  .story-section .story-copy {
+    padding-left: 28px !important;
+    padding-right: 28px !important;
+    margin-top: 15px;
+  }
+
+  .story-section .story-copy .eyebrow {
+    margin-left: 0 !important;
+    margin-bottom: 15px;
+  }
+
+  .story-section .story-copy h2 {
+    margin-left: 0 !important;
+    margin-bottom: 24px !important;
+    line-height: 1.3;
+  }
+
+  .story-section .story-copy p:not(.eyebrow) {
+    margin-left: 10px !important;
+    margin-right: 5px !important;
+    padding-left: 14px !important;
+    border-left: 2px solid var(--orange);
+    text-indent: 12px;
+    line-height: 1.9 !important;
+    text-align: left !important;
+    margin-bottom: 22px !important;
+  }
+
+  .story-section .story-copy .text-link {
+    margin-left: 10px;
+    display: inline-block;
+  }
+}
+@media (max-width: 575px) {
+  .trust-strip {
+    margin-top: 18px !important;
+    margin-bottom: 20px !important;
+    padding: 16px 10px !important;
+  }
+
+  .trust-strip .row {
+    row-gap: 10px !important;
+  }
+
+  .trust-strip .row > div {
+    padding: 8px 4px !important;
+    min-height: 65px;
+    gap: 5px;
+  }
+
+  .trust-strip .trust-icon {
+    font-size: 20px !important;
+  }
+
+  .trust-strip .row > div span:last-child {
+    font-size: 11px !important;
+    line-height: 1.3 !important;
+  }
+}
+/* MOBILE NAVBAR - STABLE TOGGLE BUTTON */
+@media (max-width: 991px) {
+
+  .site-nav .container {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+
+  .site-nav .navbar-brand {
+    margin-right: auto;
+  }
+
+  .site-nav .navbar-toggler {
+    position: relative;
+    flex-shrink: 0;
+    margin-left: 10px;
+    margin-right: 0;
+    transition: none !important;
+    transform: none !important;
+  }
+
+  .site-nav .navbar-toggler:focus {
+    box-shadow: none !important;
+  }
+
+  .site-nav .navbar-collapse {
+    flex-basis: 100%;
+    width: 100%;
+    transition: height 0.3s ease !important;
+  }
+
+  .site-nav .navbar-collapse .navbar-nav {
+    padding: 12px 0;
+    gap: 8px;
+  }
+}
+/* FOOTER - MOBILE RESPONSIVE DESIGN */
+@media (max-width: 767px) {
+
+  .site-footer {
+    padding: 40px 22px 18px !important;
+  }
+
+  .site-footer .container {
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+  }
+
+  .site-footer .row {
+    row-gap: 28px !important;
+  }
+
+  /* Logo and intro */
+  .site-footer .brand-lockup {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin-bottom: 12px;
+  }
+
+  .site-footer .brand-logo {
+    max-width: 150px;
+    height: auto;
+  }
+
+  .site-footer .brand-tagline {
+    margin-top: 5px;
+    font-size: 11px;
+  }
+
+  .site-footer .footer-intro {
+    margin: 8px 12px 0;
+    max-width: 280px;
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  /* Footer headings and links */
+  .site-footer h4 {
+    font-size: 15px;
+    margin: 0 0 13px 10px;
+  }
+
+  .site-footer .row > div:not(:first-child) {
+    padding-left: 18px;
+    padding-right: 10px;
+  }
+
+  .site-footer .row > div > a:not(.brand-lockup) {
+    display: block;
+    margin: 0 0 11px 10px;
+    font-size: 13px;
+  }
+
+  .site-footer .row > div > p:not(.footer-intro) {
+    margin: 0 10px 14px;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  .site-footer .footer-whatsapp {
+    margin-left: 10px !important;
+    display: inline-block !important;
+  }
+
+  /* Copyright section */
+  .site-footer .footer-bottom {
+    margin-top: 30px;
+    padding: 16px 8px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 11px;
+    line-height: 1.5;
+  }
 }
