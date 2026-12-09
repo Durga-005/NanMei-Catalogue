@@ -1073,75 +1073,37 @@ h1 em, h2 em { color: var(--orange); font-weight: 500; }
   }
 }
 
-/* =====================================
-   NANMEI - FINAL MOBILE VIDEO FIX
-===================================== */
+/* REDUCE HERO VIDEO SHAPE ON MOBILE */
 
 @media (max-width: 575px) {
-
-    .hero-section .row {
-        display: flex;
-        flex-wrap: nowrap !important;
-        align-items: center !important;
-    }
-
-    .hero-section .row > .hero-copy {
-        flex: 0 0 58%;
-        width: 58%;
-        max-width: 58%;
-    }
-
-    .hero-section .row > .hero-logo-column {
-        flex: 0 0 42%;
-        width: 42%;
-        max-width: 42%;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-    }
-
     .hero-art {
-        width: 100%;
-        max-width: 100%;
-        margin: 0;
-        padding: 0;
+        max-width: 145px !important;
+        margin: 0 auto !important;
     }
 
-    /* Keep the original curved shape */
     .hero-image-wrap {
-        position: relative;
-        width: 100%;
-        height: 230px;
+        width: 100% !important;
+        height: 180px !important;
+        border-radius: 48% 48% 3px 3px !important;
         overflow: hidden;
-        border-radius: 48% 48% 3px 3px;
-        background: transparent;
     }
 
-    /* Video fills the complete shape */
-    .hero-image-wrap video {
-        position: absolute;
-        inset: 0;
-        display: block;
+    .hero-image-wrap video,
+    .hero-image-wrap .hero-image {
         width: 100% !important;
         height: 100% !important;
-        max-width: none;
         object-fit: cover !important;
         object-position: center;
-        border: 0;
-        margin: 0;
-        padding: 0;
-        border-radius: inherit;
-    }
-
-    .floating-note,
-    .hero-stamp {
-        display: none;
     }
 }
 
-/* Extra small screens */
+/* VERY SMALL MOBILE */
 @media (max-width: 374px) {
+    .hero-art {
+        max-width: 125px !important;
+    }
+
     .hero-image-wrap {
-        height: 190px;
+        height: 155px !important;
     }
 }
