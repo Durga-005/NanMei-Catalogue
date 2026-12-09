@@ -1072,26 +1072,76 @@ h1 em, h2 em { color: var(--orange); font-weight: 500; }
     line-height: 1.5;
   }
 }
-/* INCREASE NAVBAR LOGO SIZE */
-.site-nav .brand-logo {
-    width: 350px !important;
-    height: 85px !important;
-    max-width: none;
-    object-fit: contain;
-}
 
-/* MOBILE LOGO */
-@media (max-width: 767px) {
-    .site-nav .brand-logo {
-        width: 190px !important;
-        height: 58px !important;
+/* =====================================
+   NANMEI - FINAL MOBILE VIDEO FIX
+===================================== */
+
+@media (max-width: 575px) {
+
+    .hero-section .row {
+        display: flex;
+        flex-wrap: nowrap !important;
+        align-items: center !important;
+    }
+
+    .hero-section .row > .hero-copy {
+        flex: 0 0 58%;
+        width: 58%;
+        max-width: 58%;
+    }
+
+    .hero-section .row > .hero-logo-column {
+        flex: 0 0 42%;
+        width: 42%;
+        max-width: 42%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .hero-art {
+        width: 100%;
+        max-width: 100%;
+        margin: 0;
+        padding: 0;
+    }
+
+    /* Keep the original curved shape */
+    .hero-image-wrap {
+        position: relative;
+        width: 100%;
+        height: 230px;
+        overflow: hidden;
+        border-radius: 48% 48% 3px 3px;
+        background: transparent;
+    }
+
+    /* Video fills the complete shape */
+    .hero-image-wrap video {
+        position: absolute;
+        inset: 0;
+        display: block;
+        width: 100% !important;
+        height: 100% !important;
+        max-width: none;
+        object-fit: cover !important;
+        object-position: center;
+        border: 0;
+        margin: 0;
+        padding: 0;
+        border-radius: inherit;
+    }
+
+    .floating-note,
+    .hero-stamp {
+        display: none;
     }
 }
 
-/* VERY SMALL MOBILE */
+/* Extra small screens */
 @media (max-width: 374px) {
-    .site-nav .brand-logo {
-        width: 165px !important;
-        height: 50px !important;
+    .hero-image-wrap {
+        height: 190px;
     }
 }
