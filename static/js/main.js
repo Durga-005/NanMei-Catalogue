@@ -3,7 +3,8 @@ const whatsappNumber = window.NANMEI_WHATSAPP || "";
 const cart = new Map();
 
 const money = (value) => value === null || value === undefined ? "Price on request" : `₹${Number(value).toLocaleString("en-IN")}`;
-const findProduct = (id) => products.find((product) => product.id === id);
+const findProduct = (id) =>
+  products.find((product) => String(product.id) === String(id));
 
 function showToast(message) {
   let toast = document.getElementById("siteToast");
@@ -92,22 +93,73 @@ function escapeHtml(value) {
 
 function openProductModal(id) {
   const product = findProduct(id);
-  if (!product) return;
+
+  if (!product) {
+    console.error("Product not found:", id);
+    showToast("Product details are not available.");
+    return;
+  }
+
   const content = document.getElementById("productModalContent");
-  const ingredients = (product.ingredients || []).map(item => `<li>${escapeHtml(item)}</li>`).join("");
+
+  const ingredients = Array.isArray(product.ingredients)
+    ? product.ingredients.map(item => `<li>${escapeHtml(item)}</li>`).join("")
+    : product.ingredients
+      ? `<li>${escapeHtml(product.ingredients)}</li>`
+      : "<li>Please contact us for more details.</li>";
+
   content.innerHTML = `
-    <div class="col-md-6"><img class="modal-product-image" src="${product.image}" alt="${escapeHtml(product.name)}" onerror="this.style.display='none'"></div>
-    <div class="col-md-6"><div class="modal-product-copy">
-      <p class="eyebrow">${escapeHtml(product.category)} · ${escapeHtml(product.weight)}</p>
-      <h2>${escapeHtml(product.name)}</h2>
-      <p><strong>${escapeHtml(product.subtitle)}</strong></p>
-      <p>${escapeHtml(product.description)}</p>
-      <h6 class="mt-4">Ingredients / details</h6>
-      <ul class="ingredient-list">${ingredients}</ul>
-      <strong class="modal-price">${money(product.price)}</strong>
-      <button class="btn btn-primary-custom" data-modal-add="${product.id}" type="button">Add to bag ↗</button>
-    </div></div>`;
-  bootstrap.Modal.getOrCreateInstance(document.getElementById("productModal")).show();
+    <div class="row g-4 align-items-center">
+
+      <div class="col-md-6">
+        <img
+          class="modal-product-image"
+          src="${escapeHtml(product.image || '')}"
+          alt="${escapeHtml(product.name)}"
+          onerror="this.style.display='none'"
+        >
+      </div>
+
+      <div class="col-md-6">
+        <div class="modal-product-copy">
+
+          <p class="eyebrow">
+            ${escapeHtml(product.category || '')}
+            ${product.weight ? ' · ' + escapeHtml(product.weight) : ''}
+          </p>
+
+          <h2>${escapeHtml(product.name || '')}</h2>
+
+          <p><strong>${escapeHtml(product.subtitle || '')}</strong></p>
+
+          <p>${escapeHtml(product.description || '')}</p>
+
+          <h6 class="mt-4">Ingredients / Details</h6>
+
+          <ul class="ingredient-list">
+            ${ingredients}
+          </ul>
+
+          <strong class="modal-price">
+            ${money(product.price)}
+          </strong>
+
+          <button
+            class="btn btn-primary-custom"
+            data-modal-add="${escapeHtml(product.id)}"
+            type="button">
+            Add to bag ↗
+          </button>
+
+        </div>
+      </div>
+
+    </div>
+  `;
+
+  const modalElement = document.getElementById("productModal");
+
+  bootstrap.Modal.getOrCreateInstance(modalElement).show();
 }
 
 function checkoutWhatsApp() {

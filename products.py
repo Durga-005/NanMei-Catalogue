@@ -73,7 +73,7 @@ PRODUCTS = [
         "subtitle": "Made fresh on order",
         "category": "Traditional Sweets",
         "weight": "Custom quantity",
-        "price": None,
+        "price": 250,
         "image": "static\images\laddu.jpeg",
         "description": "Traditional laddus made to order. Ask us about available varieties, ingredients, quantities and packaging.",
         "ingredients": ["Varies by selected laddu"],

@@ -198,3 +198,398 @@ h1 em, h2 em { color: var(--orange); font-weight: 500; }
 }
 .site-toast { position: fixed; left: 50%; bottom: 24px; z-index: 2000; transform: translate(-50%, 18px); opacity: 0; pointer-events: none; background: var(--green-dark); color: white; padding: 12px 18px; font-size: 12px; box-shadow: 0 8px 25px #0002; transition: .22s ease; }
 .site-toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+.product-image-box {
+  position: relative;
+  overflow: hidden;
+  border-radius: 15px;
+  cursor: pointer;
+}
+
+.product-image-box img {
+  width: 100%;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.product-details {
+  position: absolute;
+  inset: 0;
+  background: rgba(25, 40, 25, 0.88);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 20px;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.product-image-box:hover .product-details,
+.product-image-box.active .product-details {
+  opacity: 1;
+}
+
+.product-image-box:hover img {
+  transform: scale(1.08);
+}
+/* =================================
+   NANMEI HERO - ALL SCREEN SIZES
+================================= */
+
+.hero-section {
+    overflow: hidden;
+}
+
+.hero-section .row {
+    display: flex;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    --bs-gutter-x: 20px;
+}
+
+.hero-copy {
+    flex: 0 0 55%;
+    width: 55%;
+    text-align: left;
+    min-width: 0;
+}
+
+.hero-logo-column {
+    flex: 0 0 45%;
+    width: 45%;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    min-width: 0;
+}
+
+.hero-art {
+    width: 100%;
+    max-width: 520px;
+    margin: 0 0 0 auto;
+    padding: 0;
+}
+
+.hero-image-wrap {
+  width: 100%;
+  height: clamp(180px, 38vw, 430px);
+  background: #e6dfce;
+  border-radius: 48% 48% 3px 3px;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hero-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+/* DESKTOP */
+@media (min-width: 1200px) {
+    .hero-copy {
+        flex-basis: 55%;
+        width: 55%;
+    }
+
+    .hero-logo-column {
+        flex-basis: 45%;
+        width: 45%;
+    }
+}
+
+/* TABLET */
+@media (max-width: 991px) {
+    .hero-section {
+        padding: 45px 0;
+    }
+
+    .hero-section .row {
+        --bs-gutter-x: 14px;
+    }
+
+    .hero-copy {
+        flex-basis: 55%;
+        width: 55%;
+    }
+
+    .hero-logo-column {
+        flex-basis: 45%;
+        width: 45%;
+    }
+
+    .hero-copy h1 {
+        font-size: clamp(26px, 4vw, 40px);
+    }
+
+    .hero-image-wrap {
+        height: 300px;
+    }
+}
+
+/* MOBILE */
+@media (max-width: 575px) {
+    .hero-section {
+        padding: 35px 0;
+    }
+
+    .hero-section .row {
+        --bs-gutter-x: 10px;
+    }
+
+    .hero-copy {
+        flex-basis: 58%;
+        width: 58%;
+    }
+
+    .hero-logo-column {
+        flex-basis: 42%;
+        width: 42%;
+    }
+
+    .hero-copy h1 {
+        font-size: clamp(19px, 5.5vw, 28px);
+        line-height: 1.2;
+    }
+
+    .hero-copy .eyebrow {
+        font-size: 8px;
+        letter-spacing: .05em;
+        margin-bottom: 12px;
+    }
+
+    .hero-description {
+        font-size: 10px;
+        line-height: 1.6;
+        margin-bottom: 14px;
+    }
+
+    .hero-copy .btn-primary-custom {
+        padding: 9px 10px;
+        font-size: 9px;
+    }
+
+    .hero-copy .btn-link-custom {
+        font-size: 9px;
+        padding: 8px 0;
+    }
+
+    .hero-note {
+        font-size: 7px;
+        margin-top: 18px;
+    }
+
+    .hero-image-wrap {
+        height: 210px;
+    }
+}
+
+/* EXTRA SMALL MOBILE */
+@media (max-width: 374px) {
+    .hero-copy h1 {
+        font-size: 18px;
+    }
+
+    .hero-description {
+        font-size: 9px;
+    }
+
+    .hero-image-wrap {
+        height: 170px;
+    }
+
+    .hero-copy .btn-primary-custom {
+        padding: 8px 7px;
+        font-size: 8px;
+    }
+}
+/* =================================
+   NANMEI PRODUCT DETAILS POPUP
+================================= */
+
+#productModal .modal-dialog {
+    max-width: 900px;
+}
+
+#productModal .modal-content {
+    background: #fffdf8;
+    border: none;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.15);
+}
+
+#productModal .modal-header {
+    border: none;
+    padding: 15px 20px 0;
+}
+
+#productModal .btn-close {
+    box-shadow: none;
+}
+
+#productModal .modal-body {
+    padding: 25px;
+}
+
+/* Product image */
+
+.modal-product-image {
+    width: 100%;
+    height: 420px;
+    object-fit: contain;
+    background: #f8f5ed;
+    border-radius: 15px;
+    padding: 12px;
+}
+
+/* Product information */
+
+.modal-product-copy {
+    padding: 15px;
+}
+
+.modal-product-copy .eyebrow {
+    color: #71805d;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.modal-product-copy h2 {
+    font-family: "Playfair Display", Georgia, serif;
+    color: #292b20;
+    font-size: 32px;
+    font-weight: 600;
+    line-height: 1.3;
+    margin-bottom: 15px;
+}
+
+.modal-product-copy p {
+    color: #77786b;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.modal-product-copy p strong {
+    color: #43563c;
+}
+
+/* Ingredients */
+
+.modal-product-copy h6 {
+    color: #43563c;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.ingredient-list {
+    padding-left: 20px;
+    margin-top: 10px;
+}
+
+.ingredient-list li {
+    color: #66685b;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* Price */
+
+.modal-price {
+    display: block;
+    color: #43563c;
+    font-size: 26px;
+    font-weight: 700;
+    margin: 20px 0;
+}
+
+/* Add to bag button */
+
+.modal-product-copy .btn-primary-custom {
+    background: #43563c;
+    color: #fff;
+    border: none;
+    border-radius: 30px;
+    padding: 13px 25px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+.modal-product-copy .btn-primary-custom:hover {
+    background: #2f402b;
+    transform: translateY(-2px);
+}
+
+
+/* =================================
+   TABLET VIEW
+================================= */
+
+@media (max-width: 991px) {
+    #productModal .modal-dialog {
+        max-width: 750px;
+    }
+
+    .modal-product-image {
+        height: 350px;
+    }
+
+    .modal-product-copy h2 {
+        font-size: 27px;
+    }
+}
+
+
+/* =================================
+   MOBILE VIEW
+================================= */
+
+@media (max-width: 767px) {
+    #productModal .modal-dialog {
+        margin: 12px;
+    }
+
+    #productModal .modal-content {
+        border-radius: 16px;
+    }
+
+    #productModal .modal-body {
+        padding: 12px 18px 25px;
+    }
+
+    .modal-product-image {
+        height: 250px;
+        object-fit: contain;
+    }
+
+    .modal-product-copy {
+        padding: 8px 2px;
+    }
+
+    .modal-product-copy h2 {
+        font-size: 25px;
+    }
+
+    .modal-product-copy p {
+        font-size: 13px;
+    }
+
+    .modal-price {
+        font-size: 23px;
+    }
+
+    .modal-product-copy .btn-primary-custom {
+        width: 100%;
+    }
+}

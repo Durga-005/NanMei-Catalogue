@@ -233,10 +233,12 @@
   </div>
 
   <script>
-  window.NANMEI_PRODUCTS = [];
-  window.NANMEI_WHATSAPP = "918148085422";
-</script>
+    window.NANMEI_PRODUCTS = {{ products|tojson }};
+    window.NANMEI_WHATSAPP = {{ whatsapp_number|tojson }};
+  </script>  
+
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+
 </body>
 </html>
