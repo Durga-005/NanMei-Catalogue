@@ -41,11 +41,63 @@ function removeFromCart(id) {
   renderCart();
 }
 
+
+function renderProductQuantities() {
+  document.querySelectorAll(".product-column").forEach((column) => {
+    const productButton = column.querySelector(".product-bottom .add-btn");
+    const quantityControl = column.querySelector(".product-bottom .quantity-stepper");
+
+    const id = productButton?.dataset.addId ||
+               quantityControl?.dataset.qtyControlId;
+
+    if (!id) return;
+
+    const quantity = cart.get(id) || 0;
+
+    if (quantity > 0) {
+      if (quantityControl) {
+        quantityControl.querySelector(".quantity-number").textContent = quantity;
+      } else if (productButton) {
+        const control = document.createElement("div");
+        control.className = "quantity-stepper";
+        control.dataset.qtyControlId = id;
+
+        control.innerHTML = `
+          <button type="button" data-qty-id="${escapeHtml(id)}"
+            data-qty-change="-1" aria-label="Decrease quantity">−</button>
+
+          <span class="quantity-number">${quantity}</span>
+
+          <button type="button" data-qty-id="${escapeHtml(id)}"
+            data-qty-change="1" aria-label="Increase quantity">+</button>
+        `;
+
+        productButton.replaceWith(control);
+      }
+    } else if (quantityControl) {
+      const button = document.createElement("button");
+      button.className = "add-btn";
+      button.dataset.addId = id;
+      button.type = "button";
+      button.setAttribute("aria-label", "Add product to bag");
+      button.textContent = "+";
+
+      quantityControl.replaceWith(button);
+    }
+  });
+}
+
 function renderCart() {
+  renderProductQuantities();
   const container = document.getElementById("cartItems");
   const count = [...cart.values()].reduce((sum, qty) => sum + qty, 0);
   const countEl = document.getElementById("cartCount");
   const itemCountEl = document.getElementById("cartItemCount");
+  const floatingBagBtn = document.getElementById("floatingBagBtn");
+const floatingBagCount = document.getElementById("floatingBagCount");
+
+floatingBagCount.textContent = count;
+floatingBagBtn.classList.toggle("show", count > 0);
   const totalEl = document.getElementById("cartTotal");
   const checkout = document.getElementById("checkoutBtn");
   countEl.textContent = count;
@@ -162,27 +214,72 @@ function openProductModal(id) {
   bootstrap.Modal.getOrCreateInstance(modalElement).show();
 }
 
+
 function checkoutWhatsApp() {
-  if (!cart.size) return;
-  const lines = ["Hello NanMei! I'd like to place an order:", ""];
-  let total = 0;
-  let hasPriceOnRequest = false;
+    if (!cart.size) return;
 
-  for (const [id, qty] of cart.entries()) {
-    const product = findProduct(id);
-    if (!product) continue;
-    const lineTotal = product.price === null ? "Price to be confirmed" : money(product.price * qty);
-    if (product.price === null) hasPriceOnRequest = true;
-    else total += product.price * qty;
-    lines.push(`• ${product.name} – ${product.subtitle}`);
-    lines.push(`  Quantity: ${qty} | ${lineTotal}`);
-  }
+    const customerName = document.getElementById("customerName").value.trim();
+    const customerMobile = document.getElementById("customerMobile").value.trim();
+    const customerAddress = document.getElementById("customerAddress").value.trim();
 
-  lines.push("", `Estimated product total: ${money(total)}${hasPriceOnRequest ? " + items on request" : ""}`);
-  lines.push("Please confirm availability, shipping charges and the final amount. Thank you!");
-  const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(lines.join("\n"))}`;
-  window.open(url, "_blank", "noopener");
+    if (!customerName || !customerMobile || !customerAddress) {
+        showToast("Please enter all delivery details.");
+        return;
+    }
+
+    const cleanedMobile = customerMobile.replace(/[\s\-()]/g, "");
+
+    if (!/^\+?\d{10,15}$/.test(cleanedMobile)) {
+        showToast("Please enter a valid mobile number.");
+        document.getElementById("customerMobile").focus();
+        return;
+    }
+
+    const lines = [
+        "Hello NanMei! I'd like to place an order.",
+        "",
+        "CUSTOMER DETAILS",
+        `Name: ${customerName}`,
+        `Mobile: ${customerMobile}`,
+        `Delivery Address: ${customerAddress}`,
+        "",
+        "ORDER DETAILS"
+    ];
+
+    let total = 0;
+    let hasPriceOnRequest = false;
+
+    for (const [id, qty] of cart.entries()) {
+        const product = findProduct(id);
+        if (!product) continue;
+
+        const lineTotal = product.price === null
+            ? "Price to be confirmed"
+            : money(product.price * qty);
+
+        if (product.price === null) {
+            hasPriceOnRequest = true;
+        } else {
+            total += product.price * qty;
+        }
+
+        lines.push(`Product: ${product.name}`);
+        lines.push(`Details: ${product.subtitle}`);
+        lines.push(`Quantity: ${qty}`);
+        lines.push(`Amount: ${lineTotal}`);
+        lines.push("");
+    }
+
+    lines.push(`Estimated Product Total: ${money(total)}${hasPriceOnRequest ? " + items on request" : ""}`);
+    lines.push("");
+    lines.push("Please confirm product availability, shipping charges and final amount.");
+    lines.push("Thank you!");
+
+    const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(lines.join("\n"))}`;
+
+    window.open(url, "_blank", "noopener");
 }
+
 
 document.addEventListener("click", (event) => {
   const add = event.target.closest("[data-add-id]");
@@ -230,4 +327,17 @@ filterButtons.forEach((button) => {
     filterButtons.forEach((item) => item.classList.toggle("active", item === button));
     filterProducts();
   });
+});
+// Hide floating Go to Bag button while cart is open
+const cartPanel = document.getElementById("cartPanel");
+const floatingBagBtn = document.getElementById("floatingBagBtn");
+
+cartPanel.addEventListener("show.bs.offcanvas", () => {
+    floatingBagBtn.classList.remove("show");
+});
+
+cartPanel.addEventListener("hidden.bs.offcanvas", () => {
+    if (cart.size > 0) {
+        floatingBagBtn.classList.add("show");
+    }
 });
