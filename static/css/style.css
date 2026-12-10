@@ -1969,3 +1969,48 @@ h2 em {
   }
 
 }
+
+
+/* FOOTER SOCIAL MEDIA ICONS */
+
+.footer-social-icons {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 12px 0 18px 5px;
+}
+
+.footer-social-icons a {
+    width: 40px;
+    height: 40px;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #c6a17f;
+    border-radius: 50%;
+    color: #e2b08d !important;
+    font-size: 19px !important;
+    transition: all 0.3s ease;
+}
+
+.footer-social-icons a:hover {
+    background: #c96f3d;
+    border-color: #c96f3d;
+    color: white !important;
+    transform: translateY(-4px);
+}
+
+/* MOBILE */
+
+@media (max-width: 575px) {
+    .footer-social-icons {
+        gap: 12px;
+        margin-left: 5px;
+    }
+
+    .footer-social-icons a {
+        width: 36px;
+        height: 36px;
+        font-size: 17px !important;
+    }
+}

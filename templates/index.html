@@ -6,6 +6,8 @@
 <meta name="description" content="Discover NanMei's thoughtfully prepared traditional-inspired foods, millet snacks and drink mixes. Browse the catalogue and order on WhatsApp.">
   <meta name="theme-color" content="#f8f5ed">
   <title>NanMei | The Goodness Your Body Deserves</title>
+  <link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -191,26 +193,81 @@
     </section>
   </main>
 
-  <footer class="site-footer" id="contact">
-    <div class="container">
-      <div class="row gy-4">
-        <div class="col-lg-5">
-               <a class="navbar-brand brand-lockup" href="#home" aria-label="NanMei home">
-    <img src="{{ url_for('static', filename='images/nanmei_logo.png') }}"
-         alt="NanMei Logo"
-         class="brand-logo">
-    <span class="brand-tagline">The Goodness Your Body Deserves</span>
-</a>
+  
+<footer class="site-footer" id="contact">
+  <div class="container">
+    <div class="row gy-4">
 
-          <p class="footer-intro">Thoughtfully crafted food for a happier & healthier lyfestyle.</p>
-        </div>
-        <div class="col-6 col-lg-2"><h4>Explore</h4><a href="#products">Our products</a><a href="#story">Our story</a></div>
-        <div class="col-6 col-lg-2"><h4>Connect</h4><a href="https://www.instagram.com/nanmeifoods" target="_blank" rel="noopener">Instagram</a><a href="#contact">Contact us</a></div>
-        <div class="col-lg-3"><h4>Let's talk</h4><p>Have a question or a custom order in mind?</p><a class="footer-whatsapp" href="https://wa.me/{{ whatsapp_number }}" target="_blank" rel="noopener">Chat on WhatsApp ↗</a></div>
+      <!-- Brand -->
+      <div class="col-lg-5">
+        <a class="navbar-brand brand-lockup" href="#home" aria-label="NanMei home">
+          <img src="{{ url_for('static', filename='images/nanmei_logo.png') }}"
+               alt="NanMei Logo"
+               class="brand-logo">
+          <span class="brand-tagline">The Goodness Your Body Deserves</span>
+        </a>
+
+        <p class="footer-intro">
+          Thoughtfully crafted food for a happier & healthier lifestyle.
+        </p>
       </div>
-      <div class="footer-bottom"><span>© <span id="year"></span> NanMei. All rights reserved.</span><span>Made with care.</span></div>
+
+      <!-- Explore -->
+      <div class="col-6 col-lg-2">
+        <h4>Explore</h4>
+        <a href="#products">Our products</a>
+        <a href="#story">Our story</a>
+      </div>
+
+      <!-- Connect -->
+      <div class="col-6 col-lg-2">
+        <h4>Connect</h4>
+
+        <div class="footer-social-icons">
+          <a href="https://www.instagram.com/nanmeifoods"
+             target="_blank"
+             rel="noopener"
+             aria-label="Instagram"
+             title="Instagram">
+            <i class="fa-brands fa-instagram"></i>
+          </a>
+
+          <a href="https://wa.me/{{ whatsapp_number }}"
+             target="_blank"
+             rel="noopener"
+             aria-label="WhatsApp"
+             title="WhatsApp">
+            <i class="fa-brands fa-whatsapp"></i>
+          </a>
+        </div>
+
+        <a href="#contact">Contact us</a>
+      </div>
+
+      <!-- Contact -->
+      <div class="col-lg-3">
+        <h4>Let's talk</h4>
+        <p>Have a question or a custom order in mind?</p>
+
+        <a class="footer-whatsapp"
+           href="https://wa.me/{{ whatsapp_number }}"
+           target="_blank"
+           rel="noopener">
+          Chat on WhatsApp ↗
+        </a>
+      </div>
+
     </div>
-  </footer>
+
+    <!-- Copyright -->
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> NanMei. All rights reserved.</span>
+      <span>Made with care.</span>
+    </div>
+
+  </div>
+</footer>
+
 
   <!-- Product detail modal -->
   <div class="modal fade" id="productModal" tabindex="-1" aria-hidden="true">
