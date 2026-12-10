@@ -98,12 +98,10 @@ button {
   flex-shrink: 0;
 }
 
-.brand-logo {
-  display: block;
-  width: 300px;
-  height: 70px;
-  max-width: 100%;
-  object-fit: contain;
+.site-nav .brand-logo {
+    width: 170px;
+    height: auto;
+    object-fit: contain;
 }
 
 .brand-tagline {
@@ -2301,5 +2299,35 @@ h2 em {
 
     .product-price {
         font-size: 11px;
+    }
+}
+/* LOGO LEFT ALIGNMENT */
+
+.site-nav .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.site-nav .brand-lockup {
+    margin-right: auto;
+    margin-left: 0;
+    display: flex;
+    align-items: center;
+    text-align: left;
+}
+
+.site-nav .navbar-collapse {
+    justify-content: flex-end;
+}
+
+@media (max-width: 991px) {
+    .site-nav .brand-lockup {
+        margin-right: auto;
+        margin-left: 0;
+    }
+
+    .site-nav .navbar-toggler {
+        margin-left: auto;
     }
 }
