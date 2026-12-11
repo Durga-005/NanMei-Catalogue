@@ -1,8 +1,1 @@
-[build]
-  publish = "."
-
-[[redirects]]
-  from = "/*"
-  to = "https://nanmei-catalogue.onrender.com/:splat"
-  status = 200
-  force = true
+[build]\n  publish = "."\n
