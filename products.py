@@ -17,7 +17,7 @@ PRODUCTS = [
     },
     {
         "id": "urad dal mix",
-        "name": "Spouted Black Urad Dal Mix",
+        "name": "Sprouted Black Urad Dal Mix",
         "subtitle": "Kanji Mix",
             "category": "Drink Mixes",
             "weight": "200 g",
